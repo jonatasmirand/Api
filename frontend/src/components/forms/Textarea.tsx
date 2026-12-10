@@ -35,7 +35,7 @@ export const Textarea: React.FC<TextareaProps> = ({
     onChange?.(e.target.value);
   };
 
-  const baseClasses = 'w-full border rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed';
+  const baseClasses = 'w-full border rounded-lg text-neutral-900 placeholder:text-neutral-500 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed';
   const sizeClass = sizeClasses[size];
   const resizeClass = resizeClasses[resize];
   const errorClass = error
@@ -46,7 +46,7 @@ export const Textarea: React.FC<TextareaProps> = ({
   return (
     <div className={className}>
       {label && (
-        <label htmlFor={id} className="block text-sm font-medium text-neutral-700 mb-1">
+        <label htmlFor={id} className="block text-sm font-medium text-neutral-800 mb-1">
           {label}
           {required && <span className="text-error-500 ml-1">*</span>}
         </label>
@@ -64,7 +64,7 @@ export const Textarea: React.FC<TextareaProps> = ({
         className={`${baseClasses} ${sizeClass} ${errorClass} ${disabledClass} ${resizeClass}`}
       />
       {description && !error && (
-        <p className="mt-1 text-sm text-neutral-500">{description}</p>
+        <p className="mt-1 text-sm text-neutral-600">{description}</p>
       )}
       {error && (
         <p className="mt-1 text-sm text-error-600">{error}</p>

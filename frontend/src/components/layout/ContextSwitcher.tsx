@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import { useOptionalFinancialContext } from '@/contexts/FinancialContext';
+import { FinancialAccountContext } from '@/types';
 
 export type FinancialContext = 'pessoal' | 'empresarial';
 
@@ -10,15 +12,29 @@ export interface ContextSwitcherProps {
   className?: string;
 }
 
+const toUiContext = (ctx: FinancialAccountContext): FinancialContext =>
+  ctx === 'business' ? 'empresarial' : 'pessoal';
+
+const toApiContext = (ctx: FinancialContext): FinancialAccountContext =>
+  ctx === 'empresarial' ? 'business' : 'personal';
+
 export const ContextSwitcher: React.FC<ContextSwitcherProps> = ({
-  currentContext = 'pessoal',
+  currentContext,
   onContextChange,
   className = '',
 }) => {
-  const [activeContext, setActiveContext] = useState<FinancialContext>(currentContext);
+  const sharedContext = useOptionalFinancialContext();
+  const [localContext, setLocalContext] = useState<FinancialContext>(currentContext ?? 'pessoal');
+
+  const activeContext: FinancialContext =
+    currentContext ?? (sharedContext ? toUiContext(sharedContext.context) : localContext);
 
   const handleSelect = (context: FinancialContext) => {
-    setActiveContext(context);
+    if (sharedContext && !currentContext) {
+      sharedContext.setContext(toApiContext(context));
+    } else {
+      setLocalContext(context);
+    }
     onContextChange?.(context);
   };
 
@@ -26,8 +42,8 @@ export const ContextSwitcher: React.FC<ContextSwitcherProps> = ({
     <div
       className={`inline-flex items-center bg-neutral-100/90 p-1 rounded-xl border border-[#E3E9E4] ${className}`}
       role="radiogroup"
-      aria-label="Contexto financeiro (Visual)"
-      title="Alternador de contexto financeiro (Preparação visual)"
+      aria-label="Contexto financeiro"
+      title="Alternar entre contexto Pessoal e Empresarial"
     >
       {/* Botão Pessoal */}
       <button

@@ -36,7 +36,7 @@ export const Input: React.FC<InputProps> = ({
     onChange?.(e.target.value);
   };
 
-  const baseClasses = 'w-full border rounded-lg text-neutral-900 placeholder:text-neutral-400 transition-all duration-200 focus:outline-none focus:ring-2 disabled:opacity-60 disabled:cursor-not-allowed';
+  const baseClasses = 'w-full border rounded-lg text-neutral-900 placeholder:text-neutral-500 transition-all duration-200 focus:outline-none focus:ring-2 disabled:opacity-60 disabled:cursor-not-allowed';
   const sizeClass = sizeClasses[size];
   const errorClass = error
     ? 'border-error-500 focus:ring-error-500/30'
@@ -46,7 +46,7 @@ export const Input: React.FC<InputProps> = ({
   return (
     <div className={className}>
       {label && (
-        <label htmlFor={inputId} className="block text-sm font-medium text-neutral-700 mb-1">
+        <label htmlFor={inputId} className="block text-sm font-medium text-neutral-800 mb-1">
           {label}
           {required && <span className="text-error-500 ml-1" aria-hidden="true">*</span>}
         </label>
@@ -81,7 +81,7 @@ export const Input: React.FC<InputProps> = ({
         )}
       </div>
       {description && !error && (
-        <p id={descriptionId} className="mt-1 text-sm text-neutral-500">{description}</p>
+        <p id={descriptionId} className="mt-1 text-sm text-neutral-600">{description}</p>
       )}
       {error && (
         <p id={errorId} role="alert" className="mt-1 text-sm text-error-600">{error}</p>

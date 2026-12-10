@@ -30,6 +30,13 @@ const { Op } = require('sequelize');
 // Import routes
 const authRoutes = require('./routes/auth');
 const userRoutes = require('./routes/users');
+const financialAccountRoutes = require('./routes/financialAccounts');
+const openFinanceRoutes = require('./routes/openFinance');
+const categoryRoutes = require('./routes/categories');
+const financialMovementRoutes = require('./routes/financialMovements');
+const dashboardRoutes = require('./routes/dashboard');
+const planningRoutes = require('./routes/planning');
+const reportRoutes = require('./routes/reports');
 const { uploadRouter } = require('./routes/upload');
 const filesRoutes = require('./routes/files');
 const pdfRoutes = require('./routes/pdf');
@@ -136,6 +143,13 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(specs));
 // Routes
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/users', userRoutes);
+app.use('/api/v1/financial-accounts', financialAccountRoutes);
+app.use('/api/v1/open-finance', openFinanceRoutes);
+app.use('/api/v1/categories', categoryRoutes);
+app.use('/api/v1/financial-movements', financialMovementRoutes);
+app.use('/api/v1/dashboard', dashboardRoutes);
+app.use('/api/v1/planning', planningRoutes);
+app.use('/api/v1/reports', reportRoutes);
 app.use('/api/v1/files', filesRoutes);
 app.use('/api/v1/pdf', pdfRoutes);
 

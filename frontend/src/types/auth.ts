@@ -11,7 +11,8 @@ export interface UserPlan {
 }
 
 export interface AuthUser {
-  id: number | string;
+  id?: number | string;
+  id_code?: string;
   name: string;
   email: string;
   role: string;

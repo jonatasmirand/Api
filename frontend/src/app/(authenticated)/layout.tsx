@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { AuthProvider } from '@/contexts/AuthContext';
+import { FinancialContextProvider } from '@/contexts/FinancialContext';
 import { AuthenticatedLayout } from '@/components/layout';
 
 export const metadata: Metadata = {
@@ -14,7 +15,9 @@ export default function AuthenticatedRootLayout({
 }) {
   return (
     <AuthProvider>
-      <AuthenticatedLayout>{children}</AuthenticatedLayout>
+      <FinancialContextProvider>
+        <AuthenticatedLayout>{children}</AuthenticatedLayout>
+      </FinancialContextProvider>
     </AuthProvider>
   );
 }

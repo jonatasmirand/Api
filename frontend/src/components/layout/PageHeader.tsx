@@ -82,7 +82,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
             )}
           </div>
           {description && (
-            <p className="mt-1 text-sm text-[#6F7771]">
+            <p className="mt-1 text-sm text-[#4B5550]">
               {description}
             </p>
           )}
